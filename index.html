@@ -348,12 +348,17 @@ footer { background: #111; padding: 3.5rem 3rem; }
 /* CERTIFICATIONS STRIP */
 /* A grid, not flex: packed from the left the five items left a ragged right
    edge and a hole in the band. Even columns make the wrap read as a matrix. */
-.cert-strip { background:#111; padding:1.6rem 3rem; border-top:1px solid rgba(255,255,255,.07); border-bottom:1px solid rgba(255,255,255,.07); display:grid; grid-template-columns:170px 1fr; gap:2rem; align-items:center; }
+.cert-strip { background:#111; padding:1.6rem 3rem; border-top:1px solid rgba(255,255,255,.07); border-bottom:1px solid rgba(255,255,255,.07); display:grid; grid-template-columns:200px 1fr; gap:2rem; align-items:center; }
 .cert-label { font-family:'Syne',system-ui,sans-serif; font-size:1rem; letter-spacing:.2em; text-transform:uppercase; color:var(--m); flex-shrink:0; line-height:1.5; }
-.cert-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1.3rem 2rem; }
+/* Three columns, not auto-fit. Five items plus the two-cell SWaM entry is
+   six cells, which fills two rows of three exactly. At four columns it came
+   out four-across with one stranded underneath, which read as a mistake. */
+.cert-list { display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem 2rem; }
 /* the SWaM status runs far longer than the rest — two cells, so it does not
    wrap four deep and drag the whole band taller */
 .cert-list > :last-child { grid-column:span 2; }
+/* two columns below ~900px — still an exact fill (2 + 2 + the wide one) */
+@media(max-width:900px){ .cert-list { grid-template-columns:repeat(2,1fr); } }
 .cert { display:flex; flex-direction:column; gap:.15rem; }
 .cert-name { font-family:'Syne',system-ui,sans-serif; font-size:1rem; color:#f5f2ee; letter-spacing:.02em; }
 .cert-status { font-size:1.04rem; color:rgba(255,255,255,.58); }
@@ -546,7 +551,8 @@ footer { background: #000; }
 
 <!-- CERTIFICATIONS -->
 <div class="cert-strip">
-  <div class="cert-label">Certifications &amp; Registrations</div>
+  <!-- nbsp keeps the ampersand with "Registrations" so it never ends a line alone -->
+  <div class="cert-label">Certifications &amp;&nbsp;Registrations</div>
   <div class="cert-list">
     <div class="cert"><span class="cert-name">SAM.gov Registered</span><span class="cert-status">UEI DEN5Y8TUCTJ1</span></div>
     <div class="cert"><span class="cert-name">WOSB</span><span class="cert-status">Certified — WBENC</span></div>

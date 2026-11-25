@@ -326,10 +326,11 @@ footer { background: #000; }
 }
 
 /* CERTIFICATIONS STRIP */
-.cert-strip{background:#111;padding:1.6rem 2.5rem;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:170px 1fr;gap:2rem;align-items:center}
+.cert-strip{background:#111;padding:1.6rem 2.5rem;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:center}
 .cert-label{font-family:'Syne',system-ui,sans-serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--m);flex-shrink:0;line-height:1.5}
-.cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.3rem 2rem}
+.cert-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem 2rem}
 .cert-list > :last-child{grid-column:span 2}
+@media(max-width:900px){.cert-list{grid-template-columns:repeat(2,1fr)}}
 .cert{display:flex;flex-direction:column;gap:.15rem}
 .cert-name{font-family:'Syne',system-ui,sans-serif;font-size:1rem;color:#f5f2ee;letter-spacing:.02em}
 .cert-status{font-size:1.04rem;color:rgba(255,255,255,.58)}
@@ -381,7 +382,7 @@ footer { background: #000; }
 
 <!-- CERTIFICATIONS -->
 <div class="cert-strip">
-  <div class="cert-label">Certifications &amp; Registrations</div>
+  <div class="cert-label">Certifications &amp;&nbsp;Registrations</div>
   <div class="cert-list">
     <div class="cert"><span class="cert-name">SAM.gov Registered</span><span class="cert-status">UEI DEN5Y8TUCTJ1</span></div>
     <div class="cert"><span class="cert-name">MDOT MBE / SBE</span><span class="cert-status">Certified — Maryland</span></div>
