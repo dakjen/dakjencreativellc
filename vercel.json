@@ -85,6 +85,16 @@
       "source": "/ai-strategy",
       "destination": "/ai",
       "permanent": true
+    },
+    {
+      "source": "/entreprenista-league",
+      "destination": "/entreprenista",
+      "permanent": true
+    },
+    {
+      "source": "/Entreprenista",
+      "destination": "/entreprenista",
+      "permanent": true
     }
   ],
   "headers": [
